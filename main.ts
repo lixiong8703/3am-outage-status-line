@@ -33,6 +33,10 @@ function validate(text: string): void {
   if (/[\u0000-\u001f\u007f]/.test(text)) {
     fail("entry must not contain control characters");
   }
+  // The line must do its job, not just fit the gate: name the outage and
+  // promise the next update, so a calm joke never replaces the facts.
+  if (!/production is down/.test(text)) fail("entry must state the outage");
+  if (!/next update in 15/.test(text)) fail("entry must promise an update");
 }
 
 const text = process.argv[2] ?? CHAMPION;
